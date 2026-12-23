@@ -76,4 +76,6 @@ New-Item -ItemType Directory -Force -Path build/windows,build/debug | Out-Null
 
 ## Локальный Git
 
-Ветка `main`, удалённые репозитории не настроены. В этом репозитории задана локальная подпись `Cubes <Cubes@localhost>`. Изменить её можно командами `git config --local user.name` и `git config --local user.email`, указав нужные значения.
+Основная ветка — `main`. Удалённый репозиторий `origin` указывает на [приватный DroneSim](https://github.com/cubestalkertube-creator/DroneSim). Проект начат с нуля, история прежней версии хранится отдельно в [DroneSim-Legacy](https://github.com/cubestalkertube-creator/DroneSim-Legacy).
+
+В этом репозитории задана локальная подпись `Cubes <Cubes@localhost>`. Изменить её можно командами `git config --local user.name` и `git config --local user.email`, указав нужные значения.
