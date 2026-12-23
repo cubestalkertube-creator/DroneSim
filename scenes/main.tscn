@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://7tf6n5xn0xd2" path="res://scripts/main.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://7cyqkimw1fja" path="res://models/calibration_cube.glb" id="2_cube"]
+
+[sub_resource type="Environment" id="Environment_studio"]
+background_mode = 1
+background_color = Color(0.17, 0.22, 0.30, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.76, 0.84, 1, 1)
+ambient_light_energy = 0.52
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Material_ground"]
+albedo_color = Color(0.28, 0.35, 0.44, 1)
+roughness = 0.85
+
+[sub_resource type="PlaneMesh" id="Plane_ground"]
+material = SubResource("Material_ground")
+size = Vector2(100, 100)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_studio")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("Plane_ground")
+
+[node name="Model" parent="." instance=ExtResource("2_cube")]
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-51, -32, 0)
+light_energy = 1.1
+light_angular_distance = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 24.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(4.5, 4.7, 6)
+rotation_degrees = Vector3(-26.565, 36.87, 0)
+current = true
+fov = 36.0

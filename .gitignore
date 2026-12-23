@@ -1,0 +1,18 @@
+# Godot editor data, import cache and export credentials
+/.godot/
+/.import/
+/export_credentials.cfg
+*.translation
+
+# Local builds and Blender backups
+/build/*
+!/build/.gdignore
+*.blend[0-9]*
+*.blend@
+
+# Local tools and operating systems
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
